@@ -46,38 +46,21 @@
   upd();
 })();
 
-/* === rodzina: gastro === */
-/* === rodzina GASTRO: nav jak Nobu - JEDEN kontroler stanu (koniec wyścigu z base.js is-stuck).
-   - sama GÓRA (y<=TOP): przezroczysty overlay nad hero (bez nav-solid, bez nav-hidden)
-   - scroll w DÓŁ: chowa OD RAZU (.nav-hidden)
-   - scroll w GÓRĘ: pokazuje lity krem (.nav-solid)
-   Histereza (TH) = brak migania. is-stuck z base.js jest wizualnie zneutralizowane w gastro.css. === */
+/* === NAV NOBU kontroler (silnik) === */
 (function () {
   var nav = document.querySelector('.nav');
   if (!nav) return;
-  var last = window.scrollY || 0;
-  var TOP = 8;   // "sama góra" -> przezroczysty overlay nad hero
-  var TH = 6;    // martwa strefa na mikro-ruch (anty-miganie)
-  var ticking = false;
+  var last = window.scrollY || 0, TOP = 8, TH = 6, ticking = false;
   function upd() {
     var y = window.scrollY || 0;
-    if (y <= TOP) {
-      nav.classList.remove('nav-hidden', 'nav-solid');   // góra: przezroczysty, widoczny
-      last = y; ticking = false; return;
-    }
+    if (y <= TOP) { nav.classList.remove('nav-hidden', 'nav-solid'); last = y; ticking = false; return; }
     var d = y - last;
-    if (Math.abs(d) <= TH) { ticking = false; return; }  // ignoruj mikro-ruch (stabilność)
-    if (d > 0) {
-      nav.classList.add('nav-hidden');                   // w DÓŁ -> chowaj
-    } else {
-      nav.classList.remove('nav-hidden');
-      nav.classList.add('nav-solid');                    // w GÓRĘ -> pokaż lity
-    }
+    if (Math.abs(d) <= TH) { ticking = false; return; }
+    if (d > 0) nav.classList.add('nav-hidden');
+    else { nav.classList.remove('nav-hidden'); nav.classList.add('nav-solid'); }
     last = y; ticking = false;
   }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(upd); }
-  }, { passive: true });
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
 
